@@ -1,0 +1,6 @@
+{
+  "name": "Saarthi AI – Offline Multilingual Smart Guide",
+  "description": "Offline-first multilingual AI assistant running local LLM, Whisper speech recognition, and MMS-TTS voices inside the browser for Telugu, Hindi, English, and Tamil.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

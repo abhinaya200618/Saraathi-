@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #090814;
+    color: #f2f0fa;
+    font-family: var(--font-sans);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 111, 255, 0.28) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(139, 111, 255, 0.28);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(139, 111, 255, 0.45);
+  }
+}
+
+.saarthi-bg {
+  background-color: #090814;
+  background-image:
+    radial-gradient(65% 50% at 18% 12%, rgba(92, 58, 190, 0.26) 0%, rgba(9, 8, 20, 0) 68%),
+    radial-gradient(50% 45% at 86% 18%, rgba(56, 72, 178, 0.22) 0%, rgba(9, 8, 20, 0) 70%),
+    radial-gradient(55% 48% at 52% 96%, rgba(124, 92, 255, 0.14) 0%, rgba(9, 8, 20, 0) 70%);
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes moon-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotate(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes listen-wave {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.15;
+  }
+}
+
+@keyframes think-dot {
+  0%, 80%, 100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle var(--twinkle-dur, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.animate-moon-float {
+  animation: moon-float 5.2s ease-in-out infinite;
+}
+
+.animate-listen-wave {
+  animation: listen-wave 1.8s ease-out infinite;
+}
+
+.animate-think-dot {
+  animation: think-dot 1.2s ease-in-out infinite;
+}
+
+.moon-glow-idle {
+  filter: drop-shadow(0 0 28px rgba(139, 111, 255, 0.28));
+}
+
+.moon-glow-listening {
+  filter: drop-shadow(0 0 38px rgba(56, 189, 248, 0.48));
+}
+
+.moon-glow-thinking {
+  filter: drop-shadow(0 0 36px rgba(168, 85, 247, 0.52));
+}
+
+.moon-glow-speaking {
+  filter: drop-shadow(0 0 42px rgba(124, 92, 255, 0.58));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-twinkle,
+  .animate-moon-float,
+  .animate-listen-wave,
+  .animate-think-dot {
+    animation: none !important;
+  }
+}
